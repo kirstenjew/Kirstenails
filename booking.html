@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book / Order - ✨ Kirstenails</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">✨ Kirstenails</a>
+        <nav>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="booking.html" class="btn-nav active">Book Now</a>
+        </nav>
+    </header>
+
+    <section class="booking-section">
+        <h2>Book Home Service / Order 💅</h2>
+
+        <div class="step-indicator">
+            <span id="step1Indicator" class="step active">1. Location & Info</span>
+            <span id="step2Indicator" class="step">2. Service & Art</span>
+        </div>
+
+        <form id="bookingForm">
+            <!-- STEP 1: CLIENT INFORMATION & LOCATION -->
+            <div id="step1" class="form-step active-step">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="e.g. Maria Clara">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone / Contact Info</label>
+                    <input type="tel" id="phone" required placeholder="e.g. 0912 345 6789">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Full Home Service Address / Delivery Address</label>
+                    <input type="text" id="address" required placeholder="Street, House/Unit No., Barangay, City">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Preferred Time</label>
+                        <input type="time" id="time" required>
+                    </div>
+                </div>
+
+                <button type="button" id="nextStepBtn" class="btn-submit">Next: Choose Service ➡️</button>
+            </div>
+
+            <!-- STEP 2: SERVICE & ADD-ONS SELECTION -->
+            <div id="step2" class="form-step hidden">
+                <div class="form-group">
+                    <label for="service">Select Service / Product</label>
+                    <select id="service" required>
+                        <option value="">-- Choose Category --</option>
+                        <optgroup label="Home Service Nails">
+                            <option value="Softgel Extension" data-price="199">Softgel Extension (Home Service)</option>
+                            <option value="Gel Manicure" data-price="100">Gel Manicure (Home Service)</option>
+                        </optgroup>
+                        <optgroup label="Handmade Press-on Nails">
+                            <option value="Press-on: Plain/Solid" data-price="99">Press-on: Plain/Solid Color (₱99)</option>
+                            <option value="Press-on: Simple Art" data-price="119">Press-on: Simple Art/Minimalist (₱119–₱199)</option>
+                            <option value="Press-on: Medium/Detailed" data-price="199">Press-on: Medium/Detailed Art (₱199–₱299)</option>
+                            <option value="Press-on: Extravagant/3D" data-price="299">Press-on: Extravagant/Heavy 3D (₱299–₱499)</option>
+                        </optgroup>
+                        <optgroup label="Custom Press-ons by Tier">
+                            <option value="Custom: Basic" data-price="50">Basic Custom (₱50–₱100)</option>
+                            <option value="Custom: Standard" data-price="70">Standard Custom (₱70–₱115)</option>
+                            <option value="Custom: Premium" data-price="90">Premium Custom (₱90–₱180)</option>
+                            <option value="Custom: Luxury" data-price="120">Luxury Custom (₱120–₱200)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="length">Select Length / Size</label>
+                    <select id="length" required>
+                        <option value="Small / XS">Small / XS</option>
+                        <option value="Medium / S">Medium / S</option>
+                        <option value="Large / M">Large / M</option>
+                        <option value="XLarge / L">XLarge / L</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transpoFee">Estimated Transportation Fee (For Home Service)</label>
+                    <input type="number" id="transpoFee" min="0" placeholder="e.g. 50 (or leave 0 for Press-ons)">
+                </div>
+
+                <div class="form-group">
+                    <label>Select Add-ons (Multiple allowed):</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item"><input type="checkbox" name="addons" value="French Tip" data-price="20"> French Tip (+₱20)</label>
+                        <label class="checkbox-item"><input type="checkbox" name="addons" value="Ombre" data-price="10"> Ombre (+₱10)</label>
+                        <label class="checkbox-item"><input type="checkbox" name="addons" value="Chrome" data-price="25"> Chrome (+₱25)</label>
+                        <label class="checkbox-item"><input type="checkbox" name="addons" value="Cateye" data-price="50"> Cat Eye (+₱50)</label>
+                        <label class="checkbox-item"><input type="checkbox" name="addons" value="3D Flowers" data-price="50"> 3D Flowers (+₱50)</label>
+                        <label class="checkbox-item"><input type="checkbox" name="addons" value="Charms" data-price="30"> Charms (+₱30)</label>
+                        <label class="checkbox-item"><input type="checkbox" name="addons" value="Hand-drawn Art" data-price="50"> Hand-drawn Art (+₱50)</label>
+                        <label class="checkbox-item"><input type="checkbox" name="addons" value="Removal: My Work" data-price="50"> Removal (My Work) (+₱50)</label>
+                        <label class="checkbox-item"><input type="checkbox" name="addons" value="Removal Only" data-price="100"> Removal Only (+₱100)</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="inspoImage">Upload Inspiration Photo (Optional)</label>
+                    <input type="file" id="inspoImage" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Inspiration Details & Special Instructions</label>
+                    <textarea id="notes" rows="3" placeholder="Describe design preference, color palette, or landmark for home service..."></textarea>
+                </div>
+
+                <p class="policy-note">✨ <em>Free back-job guarantee within 3 days of work. Final total subject to location confirmation.</em></p>
+
+                <div class="btn-step-row">
+                    <button type="button" id="prevStepBtn" class="btn-secondary">⬅️ Back</button>
+                    <button type="submit" class="btn-submit">Submit Booking 💕</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ✨ Kirstenails</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">✨ Kirstenails Admin</a>
+        <button id="logoutBtn" class="btn-secondary hidden">Logout</button>
+    </header>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="loginOverlay" class="admin-login-box">
+        <h2>Admin Portal 🔒</h2>
+        <p>Please enter your passcode to access bookings.</p>
+        <input type="password" id="adminPin" placeholder="Enter PIN (1234)">
+        <button id="loginBtn" class="btn-submit">Login</button>
+        <p id="loginError" class="error-text hidden">Incorrect PIN. Try again.</p>
+    </div>
+
+    <!-- ADMIN MAIN CONTENT -->
+    <div id="adminContent" class="admin-container hidden">
+        <div class="admin-header">
+            <h2>Booking & Order Management</h2>
+            <button id="clearAllBtn" class="btn-danger-outline">Clear All Data</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span id="totalBookingsCount" class="stat-num">0</span>
+                <span class="stat-label">Total Bookings</span>
+            </div>
+            <div class="stat-card">
+                <span id="todayBookingsCount" class="stat-num">0</span>
+                <span class="stat-label">Today's Bookings</span>
+            </div>
+            <div class="stat-card">
+                <span id="declinedCount" class="stat-num">0</span>
+                <span class="stat-label">Declined / Cancelled</span>
+            </div>
+            <div class="stat-card">
+                <span id="estimatedRevenue" class="stat-num">₱0</span>
+                <span class="stat-label">Confirmed Revenue</span>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="Search by client name or phone...">
+            <select id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Declined">Declined</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Date/Time</th>
+                        <th>Client Name</th>
+                        <th>Contact</th>
+                        <th>Address / Location</th>
+                        <th>Service</th>
+                        <th>Add-ons</th>
+                        <th>Transpo</th>
+                        <th>Inspo</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody">
+                    <!-- Dynamic Rows Insertion -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

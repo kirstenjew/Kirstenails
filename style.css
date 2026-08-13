@@ -1,0 +1,740 @@
+/* ==========================================================================
+   1. FONTS & THEME VARIABLES
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* Color theme palette and global values */
+:root {
+    --primary-pink: #f8a5c2;     /* Main pink theme color */
+    --soft-pink: #fde8ed;        /* Soft background pink tint */
+    --pink-rose: #fff0f5;        /* Light rose pink accent tint */
+    --accent-rose: #e77f9d;      /* Darker rose accent color */
+    --dark-rose: #633246;        /* Deep heading & primary text color */
+    --text-dark: #4a3e3d;        /* Body text color */
+    --white: #ffffff;            /* Base white background color */
+    --shadow: 0 10px 25px rgba(231, 127, 157, 0.15); /* Universal container shadow */
+    --border-color: #ffd3e0;     /* Default input and box border color */
+}
+
+/* Header logo image properties */
+.logo-img {
+    height: 150px; /* Header logo height */
+    width: auto;   /* Maintains original aspect ratio */
+    display: flex; /* Logo image display mode */
+}
+
+/* Global Reset (Removes browser margins and padding) */
+* {
+    margin: 0;          /* Reset default element margin */
+    padding: 0;         /* Reset default element padding */
+    box-sizing: border-box; /* Include border & padding in element dimensions */
+}
+
+/* Global Body Styling */
+body {
+    font-family: 'Poppins', sans-serif; /* Global body font */
+    background-color: #fff9fa;          /* Main page background color */
+    color: var(--text-dark);            /* Global body text color */
+    line-height: 1.5;                   /* Global line height spacing */
+}
+
+/* Utility Class: Hide elements */
+.hidden {
+    display: none !important; /* Force hide element */
+}
+
+/* ==========================================================================
+   2. HEADER & NAVIGATION BAR
+   ========================================================================== */
+/* Main Header Layout */
+header {
+    display: flex;                                  /* Layout mode for header items */
+    justify-content: space-between;                 /* Space out logo and nav items */
+    align-items: center;                            /* Vertically center header contents */
+    padding: .5px 5%;                               /* Header top/bottom and side padding */
+    background-color: rgba(255, 255, 255, 0.95);   /* Semi-transparent header background */
+    backdrop-filter: blur(10px);                    /* Blurs page content behind header */
+    position: sticky;                               /* Sticks header to top on scroll */
+    top: 50;                                         /* Keeps header at top border */
+    z-index: 1000;                                  /* Keeps header on top of all elements */
+    border-bottom: 2px solid var(--soft-pink);      /* Subtle bottom border line */
+    box-shadow: 0 4px 15px rgba(248, 165, 194, 0.08); /* Bottom shadow effect */
+}
+
+/* Logo Link Styling */
+.logo {
+    font-family: 'Playfair Display', serif; /* Logo font style */
+    font-size: 1.6rem;                       /* Logo text size */
+    font-weight: 700;                        /* Boldness weight */
+    color: var(--dark-rose);                 /* Logo text color */
+    text-decoration: none;                   /* Removes standard link underline */
+}
+
+/* Navigation Links Container */
+nav {
+    display: flex;       /* Horizontal layout for nav buttons */
+    align-items: center; /* Vertically align navigation links */
+    gap: 10px;           /* Gap spacing between nav items */
+}
+
+/* Navigation Buttons Base Styles */
+.nav-link, .btn-nav {
+    text-decoration: none;     /* Removes link underline */
+    font-size: 1rem;          /* Nav button text size */
+    font-weight: 500;          /* Medium font weight */
+    padding: 10px 16px;         /* Button inner padding */
+    border-radius: 50px;       /* Pill shape rounding */
+    transition: all 0.3s ease; /* Smooth hover transition animation */
+    color: var(--text-dark);   /* Button default text color */
+    border: none;              /* Removes default element border */
+    cursor: pointer;           /* Pointer cursor on hover */
+}
+
+/* Active Page Navigation Button Highlight */
+.nav-link.active {
+    background-color: var(--pink-rose); /* Active button background color */
+    color: var(--accent-rose);            /* Active button text color */
+    font-weight: 600;                     /* Slightly bolder font weight */
+}
+
+/* Navigation Call-to-Action Button */
+.btn-nav {
+    background-color: var(--primary-pink); /* Nav action button background */
+    color: var(--white);                   /* Nav action button text color */
+}
+
+/* Navigation Hover States */
+.nav-link:hover, .btn-nav:hover {
+    background-color: var(--accent-rose); /* Background color on hover */
+    color: var(--white);                  /* Text color on hover */
+}
+
+/* ==========================================================================
+   3. HERO BANNER SECTION
+   ========================================================================== */
+/* Hero Section Container */
+.hero {
+    text-align: center;                                            /* Center align text content */
+    padding: 150px 20px 50px;                                       /* Hero inner padding top/sides/bottom */
+    background: linear-gradient(180deg, #fff2f5 0%, #fff9fa 100%); /* Smooth vertical gradient background */
+}
+
+/* Hero Heading Title */
+.hero h1 {
+    font-family: 'Playfair Display', serif; /* Serif accent font style */
+    font-size: 3rem;                       /* Large headline font size */
+    color: var(--dark-rose);                 /* Headline text color */
+    margin-bottom: 15px;                     /* Spacing beneath headline */
+}
+
+/* Hero Paragraph Text */
+.hero p {
+    font-size: 1.05rem;     /* Body text font size */
+    color: #7d6b6d;         /* Subdued body text color */
+    max-width: 520px;       /* Restricts paragraph width for readability */
+    margin: 0 auto 30px;    /* Center align paragraph block with bottom spacing */
+}
+
+/* Primary Call-to-Action Button */
+.btn-primary {
+    display: inline-block;                                                           /* Allows proper width and padding behavior */
+    text-decoration: none;                                                           /* Removes underline */
+    background: linear-gradient(135deg, var(--primary-pink), var(--accent-rose)); /* Diagonal pink gradient background */
+    color: var(--white);                                                             /* Button text color */
+    font-weight: 600;                                                                /* Semi-bold text */
+    padding: 14px 32px;                                                              /* Generous button padding */
+    border-radius: 50px;                                                             /* Fully rounded pill button */
+    box-shadow: 0 8px 20px rgba(231, 127, 157, 0.3);                                 /* Soft glowing shadow effect */
+    transition: all 0.3s ease;                                                       /* Smooth hover animation */
+}
+
+/* Primary Button Hover State */
+.btn-primary:hover {
+    transform: translateY(-2px);                       /* Slight lift effect on hover */
+    box-shadow: 0 12px 25px rgba(231, 127, 157, 0.4); /* Enhanced shadow on hover */
+}
+
+/* ==========================================================================
+   4. SERVICES SECTION & CARDS
+   ========================================================================== */
+/* Services Section Container */
+.services-section {
+    padding: 50px 8%;   /* Inner spacing top/bottom and side margins */
+    text-align: center; /* Center align title */
+}
+
+/* Section Title Heading */
+.services-section h2 {
+    font-family: 'Playfair Display', serif; /* Heading typography style */
+    font-size: 2rem;                       /* Section heading font size */
+    color: var(--dark-rose);                 /* Heading text color */
+    margin-bottom: 35px;                     /* Spacing below header */
+}
+
+/* Services Grid Layout */
+.services-grid {
+    display: grid;                                              /* Enable CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Responsive columns based on screen width */
+    gap: 25px;                                                  /* Spacing gap between cards */
+}
+
+/* Individual Service Card Box */
+.card {
+    background: var(--white);         /* Card background color */
+    padding: 30px 20px;               /* Inner card padding */
+    border-radius: 20px;              /* Rounded corners */
+    border: 2px solid var(--soft-pink);/* Border outline color */
+    box-shadow: var(--shadow);        /* Card elevation shadow */
+    transition: all 0.3s ease;        /* Lift hover animation speed */
+    display: flex;                    /* Flex layout to align internal elements */
+    flex-direction: column;           /* Stack elements vertically */
+    justify-content: space-between;   /* Distribute contents evenly */
+}
+
+/* Service Card Hover State */
+.card:hover {
+    transform: translateY(-5px);       /* Lift card up on hover */
+    border-color: var(--primary-pink); /* Highlight border on hover */
+}
+
+/* Card Service Title */
+.card h3 {
+    font-family: 'Playfair Display', serif; /* Heading font style */
+    font-size: 1.3rem;                       /* Title size */
+    color: var(--dark-rose);                 /* Title color */
+}
+
+/* Card Price Label */
+.card .price {
+    font-size: 1.25rem;     /* Price text size */
+    font-weight: 600;       /* Bold price text */
+    color: var(--accent-rose);/* Highlight price color */
+    margin: 10px 0;         /* Vertical spacing around price */
+}
+
+/* Card Description Paragraph */
+.card p {
+    font-size: 0.9rem;      /* Body text font size */
+    color: #6e5e60;         /* Subdued paragraph text color */
+    margin-bottom: 20px;    /* Spacing before card button */
+}
+
+/* Service Card Action Button */
+.btn-card {
+    display: inline-block;                 /* Display format */
+    text-decoration: none;                 /* Removes link underline */
+    border: 2px solid var(--primary-pink); /* Outline button border color */
+    color: var(--accent-rose);             /* Button text color */
+    font-weight: 600;                      /* Font weight */
+    padding: 8px 18px;                     /* Button inner padding */
+    border-radius: 25px;                   /* Pill rounded corners */
+    transition: all 0.3s ease;             /* Smooth hover transition */
+}
+
+/* Service Card Button Hover State */
+.btn-card:hover {
+    background-color: var(--primary-pink); /* Fill background on hover */
+    color: var(--white);                   /* Invert text color on hover */
+}
+
+/* ==========================================================================
+   5. STYLED MULTI-STEP BOOKING & SELECTION BOXES
+   ========================================================================== */
+/* Main Booking Card Container */
+.booking-section {
+    max-width: 600px;                 /* Restricts form width on desktop */
+    margin: 40px auto 70px;           /* Centers box on page with top/bottom margin */
+    padding: 35px;                    /* Inner form padding */
+    background: var(--white);         /* Card background color */
+    border-radius: 30px;              /* Soft rounded corners */
+    box-shadow: var(--shadow);        /* Floating shadow effect */
+    border: 2px solid var(--soft-pink);/* Light border outline */
+}
+
+/* Booking Section Title */
+.booking-section h2 {
+    font-family: 'Playfair Display', serif; /* Title font style */
+    text-align: center;                      /* Center align heading text */
+    font-size: 2rem;                         /* Heading size */
+    color: var(--dark-rose);                 /* Heading color */
+    margin-bottom: 20px;                     /* Spacing beneath title */
+}
+
+/* Step Progress Navigation Bar */
+.step-indicator {
+    display: flex;          /* Horizontal flexbox layout */
+    justify-content: center;/* Center indicator steps */
+    gap: 25px;              /* Spacing between step pills */
+    margin-bottom: 25px;    /* Spacing beneath progress bar */
+}
+
+/* Individual Progress Step Pill */
+.step-indicator .step {
+    font-size: 0.85rem;                 /* Step text font size */
+    font-weight: 600;                   /* Bold text */
+    padding: 6px 16px;                  /* Pill padding */
+    border-radius: 20px;                /* Rounded pill shape */
+    background-color: var(--pink-rose); /* Inactive step background */
+    color: #9999;                        /* Inactive step text color */
+    transition: all 0.3s ease;          /* Smooth transition on step switch */
+}
+
+/* Currently Active Progress Step */
+.step-indicator .step.active {
+    background-color: var(--soft-pink);               /* Active background tint */
+    color: var(--accent-rose);                        /* Active text color */
+    border: 1px solid var(--primary-pink);            /* Accent step border */
+    box-shadow: 0 4px 10px rgba(231, 127, 157, 0.15); /* Active step glow shadow */
+}
+
+/* Form Group Spacing Wrapper */
+.form-group {
+    margin-bottom: 20px; /* Spacing between form fields */
+}
+
+/* Two-Column Form Row Layout */
+.form-row {
+    display: flex; /* Horizontal field layout */
+    gap: 15px;     /* Gap spacing between parallel fields */
+}
+
+/* Equal Width Fields in Form Row */
+.form-row .form-group {
+    flex: 1; /* Stretch items equally */
+}
+
+/* Form Field Labels */
+.form-group label {
+    display: block;          /* Forces label onto its own line */
+    font-size: 0.88rem;      /* Label text size */
+    font-weight: 600;        /* Bold label text */
+    color: var(--dark-rose); /* Label color */
+    margin-bottom: 8px;      /* Spacing between label and input box */
+}
+
+/* Comprehensive Text and Input Field Styling */
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group input[type="time"],
+.form-group input[type="file"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: 100%;                                            /* Full width input controls */
+    padding: 13px 18px;                                     /* Comfortable inner input padding */
+    border: 2px solid var(--border-color);                  /* Light border outline */
+    border-radius: 16px;                                    /* Smooth rounded input corners */
+    font-family: 'Poppins', sans-serif;                     /* Input text font family */
+    font-size: 0.95rem;                                     /* Input text size */
+    color: var(--text-dark);                                /* Typed text color */
+    background-color: #fff9fa;                              /* Light background color */
+    outline: none;                                          /* Removes default browser outlines */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Custom smooth field transition */
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);        /* Inset depth shadow */
+}
+
+/* Input Field Hover State */
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: var(--primary-pink); /* Highlight border on hover */
+    background-color: #ffffff;         /* Brighten background to white */
+}
+
+/* Active Focused Input Field State */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent-rose);                 /* Focused border color */
+    background-color: var(--white);                   /* White background on focus */
+    box-shadow: 0 0 0 4px rgba(248, 165, 194, 0.25);  /* Focus ring outer glow */
+    transform: translateY(-1px);                      /* Minimal raise on focus */
+}
+
+/* File Upload Field Specific Padding */
+.form-group input[type="file"] {
+    padding: 10px;            /* Inner padding for file inputs */
+    background-color: #ffffff;/* White background */
+    cursor: pointer;          /* Pointer cursor */
+}
+
+/* File Input Custom Upload Button */
+.form-group input[type="file"]::file-selector-button {
+    background: var(--soft-pink);             /* File choose button background */
+    color: var(--accent-rose);                /* Button text color */
+    border: 1.5px solid var(--primary-pink);  /* Button border */
+    padding: 6px 14px;                        /* Button inner padding */
+    border-radius: 10px;                      /* Rounded corners */
+    font-weight: 600;                         /* Semi-bold text */
+    font-size: 0.82rem;                       /* Text size */
+    cursor: pointer;                          /* Clickable pointer */
+    margin-right: 10px;                       /* Right margin separation */
+    transition: all 0.3s ease;                /* Smooth hover transition */
+}
+
+/* File Upload Button Hover State */
+.form-group input[type="file"]::file-selector-button:hover {
+    background: var(--primary-pink); /* Darker pink background */
+    color: var(--white);             /* White text color */
+}
+
+/* Checkbox Selection Options Container Grid */
+.checkbox-group {
+    display: grid;                                              /* Responsive CSS Grid */
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); /* Dynamic column filling based on width */
+    gap: 12px;                                                  /* Grid gap space */
+}
+
+/* Individual Checkbox Selection Box */
+.checkbox-item {
+    display: flex;                        /* Flex alignment for box */
+    align-items: center;                  /* Vertically center checkbox icon and text */
+    gap: 10px;                            /* Gap separation */
+    font-size: 0.85rem;                   /* Option text size */
+    font-weight: 500;                     /* Text weight */
+    color: var(--text-dark);              /* Default option text color */
+    background-color: #fff9fa;            /* Light container background */
+    padding: 12px 14px;                   /* Inner box padding */
+    border-radius: 14px;                  /* Rounded corners */
+    border: 2px solid var(--border-color);/* Border outline */
+    cursor: pointer;                      /* Cursor pointer state */
+    user-select: none;                    /* Prevent text highlighting */
+    transition: all 0.25s ease;           /* Hover transition speed */
+}
+
+/* Checkbox Box Hover State */
+.checkbox-item:hover {
+    border-color: var(--primary-pink); /* Highlight border outline */
+    background-color: var(--pink-rose);/* Highlight background tone */
+    transform: translateY(-2px);       /* Lift item on hover */
+}
+
+/* Selected/Checked Box Styling */
+.checkbox-item:has(input:checked) {
+    background-color: var(--soft-pink);               /* Checked item background color */
+    border-color: var(--accent-rose);                 /* Active accent border color */
+    color: var(--dark-rose);                          /* Active text color */
+    font-weight: 600;                                 /* Bold selected option */
+    box-shadow: 0 4px 12px rgba(231, 127, 157, 0.2); /* Glow shadow for active selection */
+}
+
+/* Custom Checkbox Input Circle Accent */
+.checkbox-item input[type="checkbox"] {
+    accent-color: var(--accent-rose); /* Changes native checkmark tint */
+    width: 18px;                       /* Custom width */
+    height: 18px;                      /* Custom height */
+    cursor: pointer;                   /* Pointer cursor */
+}
+
+/* Multi-Step Form Navigation Row */
+.btn-step-row {
+    display: flex;      /* Horizontal layout for navigation buttons */
+    gap: 12px;          /* Gap between previous/next buttons */
+    margin-top: 10px;   /* Top margin spacing */
+}
+
+/* Secondary Action Button (e.g., Previous Step) */
+.btn-secondary {
+    padding: 14px 22px;                   /* Button inner padding */
+    border: 2px solid var(--border-color);/* Outline border */
+    border-radius: 25px;                  /* Fully rounded pill corners */
+    background-color: var(--white);       /* White background */
+    color: var(--text-dark);              /* Dark text color */
+    font-weight: 600;                     /* Font boldness weight */
+    cursor: pointer;                      /* Pointer cursor */
+    transition: all 0.3s ease;            /* Transition animation rate */
+}
+
+/* Secondary Action Button Hover State */
+.btn-secondary:hover {
+    border-color: var(--primary-pink); /* Pink border highlight */
+    background-color: var(--pink-rose);/* Soft background tint on hover */
+}
+
+/* Primary Form Submit Button */
+.btn-submit {
+    width: 100%;                                                                     /* Full container width button */
+    padding: 14px;                                                                   /* Top/bottom vertical padding */
+    border: none;                                                                    /* Removes standard element border */
+    border-radius: 25px;                                                             /* Fully rounded corners */
+    background: linear-gradient(135deg, var(--primary-pink), var(--accent-rose)); /* Main gradient background */
+    color: var(--white);                                                             /* Text color */
+    font-size: 1rem;                                                                 /* Submit button text size */
+    font-weight: 600;                                                                /* Semi-bold text font size */
+    cursor: pointer;                                                                 /* Pointer cursor hover state */
+    box-shadow: 0 8px 20px rgba(231, 127, 157, 0.3);                                 /* Glowing background shadow */
+    transition: all 0.3s ease;                                                       /* Hover transition speed */
+}
+
+/* Form Submit Button Hover State */
+.btn-submit:hover {
+    transform: translateY(-2px);                       /* Raise button slightly */
+    box-shadow: 0 12px 25px rgba(231, 127, 157, 0.4); /* Elevate shadow level */
+}
+
+/* Policy Terms Disclaimer Text */
+.policy-note {
+    font-size: 0.82rem;      /* Small helper font size */
+    color: var(--accent-rose);/* Rose accent warning tint */
+    margin-bottom: 15px;     /* Bottom spacing */
+    text-align: center;      /* Center alignment */
+}
+
+/* ==========================================================================
+   6. CONFIRMATION PAGE & RECEIPT
+   ========================================================================== */
+/* Form Success Confirmation Section */
+.confirmation-card {
+    text-align: center; /* Center align receipt layout */
+}
+
+/* Success Checkmark Icon */
+.success-icon {
+    font-size: 3rem;     /* Extra large icon font size */
+    margin-bottom: 10px; /* Spacing below icon */
+}
+
+/* Subtitle Information Text */
+.sub-text {
+    font-size: 0.9rem;  /* Body secondary size */
+    color: #7d6b6d;     /* Muted grey/pink font color */
+    margin-bottom: 20px;/* Spacing below paragraph */
+}
+
+/* Printable Receipt Box Container */
+.receipt-box {
+    background-color: var(--pink-rose);   /* Soft background tint */
+    padding: 20px;                         /* Inner box padding */
+    border-radius: 16px;                   /* Rounded corners */
+    border: 1.5px solid var(--soft-pink);  /* Light border outline */
+    text-align: left;                      /* Left align text fields */
+    margin-bottom: 25px;                   /* Bottom spacing */
+    font-size: 0.9rem;                     /* Receipt detail font size */
+}
+
+/* Receipt Line Items Paragraph */
+.receipt-box p {
+    margin-bottom: 8px; /* Spacing between lines */
+}
+
+/* Receipt Field Key Labels */
+.receipt-box p strong {
+    color: var(--dark-rose); /* Dark highlighted label text */
+}
+
+/* Inspiration Image Preview Frame */
+.inspo-preview {
+    width: 100%;                          /* Responsive container scaling */
+    max-height: 200px;                    /* Restricts preview height */
+    object-fit: cover;                    /* Crops aspect ratio proportionally */
+    border-radius: 10px;                  /* Rounded image border radius */
+    margin-top: 10px;                     /* Spacing from text */
+    border: 1px solid var(--border-color);/* Fine border frame */
+}
+
+/* ==========================================================================
+   7. ADMIN DASHBOARD & STYLES
+   ========================================================================== */
+/* Admin Panel Login Box */
+.admin-login-box {
+    max-width: 400px;                 /* Restricts login box width */
+    margin: 80px auto;                /* Centered top/bottom vertical spacing */
+    padding: 30px;                    /* Inner box padding */
+    background: var(--white);         /* Box background */
+    border-radius: 20px;              /* Soft rounded borders */
+    border: 2px solid var(--soft-pink);/* Border outline */
+    box-shadow: var(--shadow);        /* Shadow elevation */
+    text-align: center;               /* Center align input forms */
+}
+
+/* Admin Input Fields */
+.admin-login-box input {
+    width: 100%;                            /* Full width text inputs */
+    padding: 12px;                          /* Inner text padding */
+    margin: 15px 0;                         /* Top and bottom margins */
+    border-radius: 12px;                    /* Rounded input corners */
+    border: 2px solid var(--border-color);  /* Default border outline */
+    text-align: center;                     /* Center aligned entry text */
+    font-size: 1.1rem;                      /* Text font size */
+    outline: none;                          /* Removes default outline */
+}
+
+/* Admin Input Focus State */
+.admin-login-box input:focus {
+    border-color: var(--accent-rose); /* Highlighted focus border tint */
+}
+
+/* Login Validation Error Text */
+.error-text {
+    color: #de350b;      /* Alert red text color */
+    font-size: 0.85rem;  /* Small footnote size */
+    margin-top: 10px;    /* Spacing from input field */
+}
+
+/* Main Dashboard Outer Layout Container */
+.admin-container {
+    max-width: 1150px;       /* Restricts panel max width */
+    margin: 30px auto 60px;  /* Vertical spacing layout */
+    padding: 0 20px;         /* Side padding */
+}
+
+/* Admin Dashboard Top Navigation Bar */
+.admin-header {
+    display: flex;          /* Horizontal layout */
+    justify-content: space-between; /* Align logo left and actions right */
+    align-items: center;    /* Vertical alignment */
+    margin-bottom: 25px;    /* Spacing below header row */
+}
+
+/* Key Metrics Summary Cards Grid Layout */
+.stats-grid {
+    display: grid;                                              /* Responsive CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Auto flexible metric columns */
+    gap: 20px;                                                  /* Grid item separation gap */
+    margin-bottom: 25px;                                        /* Margin below summary row */
+}
+
+/* Individual Metric Analytics Card Box */
+.stat-card {
+    background: var(--white);            /* Box background */
+    padding: 20px;                        /* Padding */
+    border-radius: 16px;                  /* Rounded corners */
+    border: 1.5px solid var(--soft-pink); /* Border outline */
+    text-align: center;                  /* Centered metrics text */
+    box-shadow: var(--shadow);           /* Shadow elevation */
+}
+
+/* Stat Card Highlighted Figure Number */
+.stat-num {
+    display: block;          /* Block display forces break above label */
+    font-size: 2rem;         /* Large metric value size */
+    font-weight: 700;        /* Bold numerical text */
+    color: var(--accent-rose);/* Rose accent figure color */
+}
+
+/* Stat Card Subtext Label */
+.stat-label {
+    font-size: 0.85rem; /* Label text size */
+    color: #7d6b6d;     /* Muted subtitle color */
+}
+
+/* Search & Data Filter Controls Bar */
+.filter-bar {
+    display: flex;       /* Horizontal layout */
+    gap: 15px;           /* Gap spacing between search input and dropdown filter */
+    margin-bottom: 20px; /* Bottom separation spacing */
+}
+
+/* Filter Bar Inputs Base Styling */
+.filter-bar input, .filter-bar select {
+    padding: 10px 16px;                   /* Field inner padding */
+    border-radius: 12px;                  /* Field rounded corners */
+    border: 2px solid var(--border-color);/* Border line */
+    outline: none;                        /* Removes browser outline */
+}
+
+/* Filter Input Active Selection Focus */
+.filter-bar input:focus, .filter-bar select:focus {
+    border-color: var(--accent-rose); /* Highlight border outline color */
+}
+
+/* Expand Search Input Width */
+.filter-bar input { 
+    flex: 1; /* Stretch search box to take up remaining row width */
+}
+
+/* Scrollable Admin Table Housing Container */
+.table-wrapper {
+    background: var(--white);            /* Wrapper background */
+    border-radius: 16px;                  /* Rounded wrapper corners */
+    border: 1.5px solid var(--soft-pink); /* Outer border line */
+    overflow-x: auto;                     /* Enables horizontal mobile scrolling */
+    box-shadow: var(--shadow);           /* Box shadow */
+}
+
+/* Admin Data Table Grid */
+.admin-table {
+    width: 100%;            /* Stretch table width */
+    border-collapse: collapse;/* Removes duplicate table borders */
+    text-align: left;       /* Left aligns content text */
+    font-size: 0.88rem;     /* Compact table text size */
+}
+
+/* Table Header and Body Cells */
+.admin-table th, .admin-table td {
+    padding: 12px 16px;                        /* Cell inner padding */
+    border-bottom: 1px solid var(--soft-pink);/* Horizontal cell separator line */
+}
+
+/* Table Column Header Rows */
+.admin-table th {
+    background-color: var(--pink-rose);/* Header background tint */
+    color: var(--dark-rose);            /* Header label text color */
+    font-weight: 600;                   /* Bold text */
+}
+
+/* Table Design Inspiration Image Thumbnail Frame */
+.admin-inspo-thumb {
+    width: 45px;                          /* Thumbnail image width */
+    height: 45px;                         /* Thumbnail image height */
+    object-fit: cover;                    /* Crops aspect ratio neatly */
+    border-radius: 8px;                   /* Slightly rounded corners */
+    border: 1px solid var(--border-color);/* Border frame outline */
+}
+
+/* Base Booking Status Badge Styling */
+.status-badge {
+    padding: 4px 10px;   /* Inner badge padding */
+    border-radius: 20px; /* Fully rounded capsule shape */
+    font-size: 0.75rem;  /* Compact badge text font size */
+    font-weight: 600;    /* Bold status badge text */
+}
+
+/* Status Pill Variations */
+.status-confirmed { background: #e3fcef; color: #00875a; } /* Green confirmed badge style */
+.status-declined  { background: #ffebe6; color: #de350b; } /* Red declined badge style */
+.status-cancelled { background: #f4f5f7; color: #5e6c84; } /* Grey cancelled badge style */
+
+/* Confirm Action Button */
+.btn-action-confirm {
+    background: none;        /* Transparent background */
+    border: 1px solid #00875a;/* Green outline border */
+    color: #00875a;          /* Green text color */
+    padding: 4px 8px;        /* Button padding */
+    border-radius: 6px;      /* Rounded corners */
+    cursor: pointer;         /* Pointer cursor on hover */
+}
+
+/* Cancel Action Button */
+.btn-action-cancel {
+    background: none;        /* Transparent background */
+    border: 1px solid #de350b;/* Red outline border */
+    color: #de350b;          /* Red text color */
+    padding: 4px 8px;        /* Button padding */
+    border-radius: 6px;      /* Rounded corners */
+    cursor: pointer;         /* Pointer cursor on hover */
+    margin-left: 4px;        /* Left margin spacing between buttons */
+}
+
+/* Delete Record Action Button */
+.btn-action-delete {
+    background: none;     /* Transparent background */
+    border: 1px solid #999;/* Grey outline border */
+    color: #666;          /* Muted grey text */
+    padding: 4px 8px;     /* Padding */
+    border-radius: 6px;   /* Rounded corners */
+    margin-left: 4px;     /* Left spacing from adjacent buttons */
+    cursor: pointer;      /* Pointer cursor on hover */
+}
+
+/* Danger/Logout Outline Button Styling */
+.btn-danger-outline {
+    background: transparent;   /* Transparent background */
+    border: 1.5px solid #de350b;/* Red accent outline border */
+    color: #de350b;            /* Alert red text color */
+    padding: 8px 16px;         /* Button inner padding */
+    border-radius: 20px;       /* Rounded pill corners */
+    cursor: pointer;           /* Pointer hover cursor */
+    font-weight: 600;          /* Bold text weight */
+}
